@@ -180,6 +180,16 @@ internal class RDHelper {
         })
     }
     
+    /// Copies a coupon / promotion code to the general pasteboard.
+    /// The item is marked `localOnly` so it is not shared with other devices via Universal Clipboard.
+    static func copyToPasteboard(_ text: String?) {
+        guard let text = text else {
+            UIPasteboard.general.string = nil
+            return
+        }
+        UIPasteboard.general.setItems([["public.utf8-plain-text": text]], options: [.localOnly: true])
+    }
+
     static func showCopiedClipboardMessage() {
         if Locale.current.languageCode == "en" {
             RDHelper.showToast("Copied to clipboard", delay: 1.5)

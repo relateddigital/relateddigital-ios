@@ -42,7 +42,7 @@ class RDChooseFavoriteBannerController: RDBaseNotificationViewController {
     
     @objc func didTap(gesture: UITapGestureRecognizer) {
         if !isDismissing && gesture.state == UIGestureRecognizer.State.ended {
-            UIPasteboard.general.string = chooseFavoriteModel?.promocode_banner_text.replacingOccurrences(of: "\'", with: "")
+            RDHelper.copyToPasteboard(chooseFavoriteModel?.promocode_banner_text.replacingOccurrences(of: "\'", with: ""))
             RDHelper.showCopiedClipboardMessage()
         }
     }

@@ -41,7 +41,7 @@ class RDGiftBoxCodeBannerController: RDBaseNotificationViewController {
     
     @objc func didTap(gesture: UITapGestureRecognizer) {
         if !isDismissing && gesture.state == UIGestureRecognizer.State.ended {
-            UIPasteboard.general.string = giftBox?.promocode_banner_text.replacingOccurrences(of: "\'", with: "")
+            RDHelper.copyToPasteboard(giftBox?.promocode_banner_text.replacingOccurrences(of: "\'", with: ""))
             RDHelper.showCopiedClipboardMessage()
         }
     }

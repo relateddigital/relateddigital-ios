@@ -41,7 +41,7 @@ class RDClawMachineBannerController: RDBaseNotificationViewController {
     
     @objc func didTap(gesture: UITapGestureRecognizer) {
         if !isDismissing && gesture.state == UIGestureRecognizer.State.ended {
-            UIPasteboard.general.string = ClawMachine?.promocode_banner_text.replacingOccurrences(of: "\'", with: "")
+            RDHelper.copyToPasteboard(ClawMachine?.promocode_banner_text.replacingOccurrences(of: "\'", with: ""))
             RDHelper.showCopiedClipboardMessage()
         }
     }

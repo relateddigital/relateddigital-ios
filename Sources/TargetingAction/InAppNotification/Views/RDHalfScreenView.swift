@@ -207,7 +207,7 @@ class RDHalfScreenView: UIView {
 
     @objc func copyButtonTapped(_ sender: UIButton) {
         if let code = promotionCodeLabel?.text {
-            UIPasteboard.general.string = code
+            RDHelper.copyToPasteboard(code)
             RDHelper.showCopiedClipboardMessage()
             RDHelper.setCopyButtonFeedback(button: sender)
         }

@@ -157,7 +157,7 @@ class RelatedDigitalFullNotificationViewController: RDBaseNotificationViewContro
     
 
     @IBAction func promotionCodeCopied(_ sender: Any) {
-        pasteboard.string = copyTextButton.currentTitle
+        RDHelper.copyToPasteboard(copyTextButton.currentTitle)
         RDHelper.showCopiedClipboardMessage()
 
     }
@@ -240,7 +240,7 @@ class RelatedDigitalFullNotificationViewController: RDBaseNotificationViewContro
         
         
         if let promo = self.fullNotification.promotionCode , !promo.isEmptyOrWhitespace {
-            pasteboard.string = promo
+            RDHelper.copyToPasteboard(promo)
             RDHelper.showCopiedClipboardMessage()
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0, execute: { [self] in
                 delegate?.notificationShouldDismiss(controller: self,

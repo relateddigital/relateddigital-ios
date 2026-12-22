@@ -297,7 +297,7 @@ class RDPopupNotificationViewController: RDBaseNotificationViewController {
             
             if notification.buttonFunction == RDConstants.copyRedirect {
                 if let promoCode = notification.promotionCode {
-                    UIPasteboard.general.string = promoCode
+                    RDHelper.copyToPasteboard(promoCode)
                     RDHelper.showCopiedClipboardMessage()
                 }
             }
@@ -413,7 +413,7 @@ class RDPopupNotificationViewController: RDBaseNotificationViewController {
                                                  
         if notification.buttonFunction == RDConstants.copyRedirect {
             if let promoCode = notification.promotionCode {
-                UIPasteboard.general.string = promoCode
+                RDHelper.copyToPasteboard(promoCode)
                 RDHelper.showCopiedClipboardMessage()
             }
         }

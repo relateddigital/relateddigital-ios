@@ -377,7 +377,7 @@ public class RDCarouselNotificationViewController: RDBasePageViewController, Ite
             
             if buttonFunc == RDConstants.copyRedirect {
                 if let promoCode = notification?.carouselItems[currentIndex].promotionCode {
-                    UIPasteboard.general.string = promoCode
+                    RDHelper.copyToPasteboard(promoCode)
                     RDHelper.showCopiedClipboardMessage()
                 }
             } else if buttonFunc == RDConstants.redirect {
@@ -386,7 +386,7 @@ public class RDCarouselNotificationViewController: RDBasePageViewController, Ite
                 }
             } else {
                 if let promoCode = notification?.carouselItems[currentIndex].promotionCode {
-                    UIPasteboard.general.string = promoCode
+                    RDHelper.copyToPasteboard(promoCode)
                     RDHelper.showCopiedClipboardMessage()
                 }
             }

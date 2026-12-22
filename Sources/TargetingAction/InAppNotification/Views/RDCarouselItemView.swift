@@ -91,7 +91,7 @@ public class RDCarouselItemView: UIView, DisplaceableView {
 
 extension RDCarouselItemView {
     @objc func copyCodeTextButtonTapped(_ sender: UIButton) {
-        UIPasteboard.general.string = copyCodeTextButton.currentTitle
+        RDHelper.copyToPasteboard(copyCodeTextButton.currentTitle)
         RDHelper.showCopiedClipboardMessage()
     }
 }

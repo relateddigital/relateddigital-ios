@@ -465,7 +465,7 @@ class RDDrawerViewController: RDBaseNotificationViewController {
         guard let item = currentItem else { return }
 
         if !item.staticcode.isEmpty {
-            UIPasteboard.general.string = item.staticcode
+            RDHelper.copyToPasteboard(item.staticcode)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
                 RDHelper.showCopiedClipboardMessage()
             }

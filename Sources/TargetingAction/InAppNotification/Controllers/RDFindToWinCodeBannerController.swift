@@ -41,7 +41,7 @@ class RDFindToWinCodeBannerController: RDBaseNotificationViewController {
     
     @objc func didTap(gesture: UITapGestureRecognizer) {
         if !isDismissing && gesture.state == UIGestureRecognizer.State.ended {
-            UIPasteboard.general.string = findToWin?.promocode_banner_text.replacingOccurrences(of: "\'", with: "")
+            RDHelper.copyToPasteboard(findToWin?.promocode_banner_text.replacingOccurrences(of: "\'", with: ""))
             RDHelper.showCopiedClipboardMessage()
         }
     }

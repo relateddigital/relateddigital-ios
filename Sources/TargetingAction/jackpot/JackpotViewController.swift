@@ -234,7 +234,7 @@ extension JackpotViewController: WKScriptMessageHandler {
                 }
 
                 if method == "copyToClipboard", let couponCode = event["couponCode"] as? String {
-                    UIPasteboard.general.string = couponCode
+                    RDHelper.copyToPasteboard(couponCode)
                     RDHelper.showCopiedClipboardMessage()
                     self.close()
                 }
@@ -260,7 +260,7 @@ extension JackpotViewController: WKScriptMessageHandler {
 
                 if method == "saveCodeGotten", let code = event["code"] as? String, let mail = event["email"] as? String  {
                     codeGotten = true
-                    UIPasteboard.general.string = code
+                    RDHelper.copyToPasteboard(code)
                     BannerCodeManager.shared.setJackpotCode(code: code)
                     let actionID = self.jackpot?.actId
                     var properties = Properties()

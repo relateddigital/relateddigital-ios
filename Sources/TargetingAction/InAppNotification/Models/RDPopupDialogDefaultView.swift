@@ -357,7 +357,7 @@ extension RDPopupDialogDefaultView {
     }
 
     @objc func copyCodeTextButtonTapped(_ sender: UIButton) {
-        UIPasteboard.general.string = copyCodeTextButton.currentTitle
+        RDHelper.copyToPasteboard(copyCodeTextButton.currentTitle)
         RDHelper.showCopiedClipboardMessage()
         if getPromoCodeFunction() == "copy_close" {
             RDHelper.showCopiedClipboardMessage()
@@ -491,7 +491,7 @@ extension RDPopupDialogDefaultView: UITextFieldDelegate {
     }
 
     @objc func copyCodeAndDismiss() {
-        UIPasteboard.general.string = scratchToWin?.promocode
+        RDHelper.copyToPasteboard(scratchToWin?.promocode)
         RDHelper.showCopiedClipboardMessage()
         DispatchQueue.main.async {
             if let url = URL(string: self.scratchToWin?.iosLink ?? "") {

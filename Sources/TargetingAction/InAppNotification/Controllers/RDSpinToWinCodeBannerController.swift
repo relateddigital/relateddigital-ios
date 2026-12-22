@@ -45,7 +45,7 @@ class RDSpinToWinCodeBannerController: RDBaseNotificationViewController {
     
     @objc func didTap(gesture: UITapGestureRecognizer) {
         if !isDismissing && gesture.state == UIGestureRecognizer.State.ended {
-            UIPasteboard.general.string = spinToWinModel.bannerCode
+            RDHelper.copyToPasteboard(spinToWinModel.bannerCode)
             RDHelper.showCopiedClipboardMessage()
         }
     }

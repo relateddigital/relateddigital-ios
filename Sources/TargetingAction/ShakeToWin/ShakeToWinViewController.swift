@@ -501,7 +501,7 @@ class ShakeToWinViewController: RDBaseNotificationViewController {
     }
 
     func copyClicked() {
-        UIPasteboard.general.string = model?.thirdPage?.staticCode
+        RDHelper.copyToPasteboard(model?.thirdPage?.staticCode)
         RDHelper.showCopiedClipboardMessage()
         BannerCodeManager.shared.setShakeToWinCode(code: model?.thirdPage?.staticCode ?? "")
         close()

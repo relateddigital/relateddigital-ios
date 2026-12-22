@@ -41,7 +41,7 @@ class RDShakeToWinCodeBannerController: RDBaseNotificationViewController {
     
     @objc func didTap(gesture: UITapGestureRecognizer) {
         if !isDismissing && gesture.state == UIGestureRecognizer.State.ended {
-            UIPasteboard.general.string = shakeToWin?.promocode_banner_text?.replacingOccurrences(of: "\'", with: "")
+            RDHelper.copyToPasteboard(shakeToWin?.promocode_banner_text?.replacingOccurrences(of: "\'", with: ""))
             RDHelper.showCopiedClipboardMessage()
         }
     }

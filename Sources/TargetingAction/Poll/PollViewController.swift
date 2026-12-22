@@ -242,7 +242,7 @@ extension PollViewController: WKScriptMessageHandler {
                 }
 
                 if method == "copyToClipboard", let couponCode = event["couponCode"] as? String {
-                    UIPasteboard.general.string = couponCode
+                    RDHelper.copyToPasteboard(couponCode)
                     RDHelper.showCopiedClipboardMessage()
                     self.close()
                 }
@@ -298,7 +298,7 @@ extension PollViewController: WKScriptMessageHandler {
 
                 if method == "saveCodeGotten", let code = event["code"] as? String, let mail = event["email"] as? String  {
                     codeGotten = true
-                    UIPasteboard.general.string = code
+                    RDHelper.copyToPasteboard(code)
                     BannerCodeManager.shared.setpollCode(code: code)
                     let actionID = self.poll?.actId
                     var properties = Properties()

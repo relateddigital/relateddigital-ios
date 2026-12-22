@@ -12,6 +12,7 @@ class RDSpinToWinViewController: RDBaseNotificationViewController {
 
     weak var webView: WKWebView!
     var subsEmail = ""
+    var promotionCodeRequested = false
     var sliceText = ""
     var sliceLink: String?
 
@@ -329,6 +330,13 @@ extension RDSpinToWinViewController: WKScriptMessageHandler {
 
                 if method == "getPromotionCode" {
 
+                    // The wheel can be spun only once per page; repeated bridge calls must not draw a new code.
+                    guard !promotionCodeRequested else {
+                        RDLogger.warn("getPromotionCode was already called, ignoring the repeated call!")
+                        return
+                    }
+                    promotionCodeRequested = true
+
                     var index = 0
 
                     for slice in spinToWin!.slices {
@@ -377,7 +385,7 @@ extension RDSpinToWinViewController: WKScriptMessageHandler {
                 }
 
                 if method == "copyToClipboard", let couponCode = event["couponCode"] as? String {
-                    UIPasteboard.general.string = couponCode
+                    RDHelper.copyToPasteboard(couponCode)
                     RDHelper.showCopiedClipboardMessage()
                     let sliceLink = event["sliceLink"]
                     NotificationCenter.default.post(name: Notification.Name(RDConstants.InAppLink), object: nil, userInfo: ["link": sliceLink ?? ""])

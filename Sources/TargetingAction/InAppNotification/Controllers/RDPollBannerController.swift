@@ -42,7 +42,7 @@ class RDPollBannerController: RDBaseNotificationViewController {
     
     @objc func didTap(gesture: UITapGestureRecognizer) {
         if !isDismissing && gesture.state == UIGestureRecognizer.State.ended {
-            UIPasteboard.general.string = poll?.promocode_banner_text.replacingOccurrences(of: "\'", with: "")
+            RDHelper.copyToPasteboard(poll?.promocode_banner_text.replacingOccurrences(of: "\'", with: ""))
             RDHelper.showCopiedClipboardMessage()
         }
     }
