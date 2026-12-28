@@ -137,6 +137,8 @@ public class RDPush {
             RDPush.emDeliverHandler = PushDeliverHandler(push: RDPush.shared!)
         }
 
+        PushImageLogger.flushPending()
+
         if let userInfo = launchOptions?[UIA.LaunchOptionsKey.remoteNotification] as? [String: Any] {
             RDPush.handlePush(pushDictionary: userInfo)
         }
@@ -736,29 +738,46 @@ extension RDPush {
     }
 
     public static func sendGraylogMessage(logLevel: String, logMessage: String, _ path: String = #file, _ function: String = #function, _ line: Int = #line) {
-        
-        guard let shared = getShared() else { return }
+        let file = path.components(separatedBy: "/").last ?? path
+        sendGraylogMessage(logLevel: logLevel, logMessage: logMessage, logPlace: "\(file)/\(function)/\(line)", completion: nil)
+    }
+
+    /// `completion` receives true when the message no longer needs to be sent:
+    /// Graylog accepted it or remote config disabled logging.
+    internal static func sendGraylogMessage(logLevel: String, logMessage: String, logPlace: String,
+                                            completion: ((Bool) -> Void)?) {
+        guard let shared = getShared() else {
+            completion?(false)
+            return
+        }
         let currentDataSource = RelatedDigital.rdProfile.appAlias ?? ""
         shouldSendLog(dataSource: currentDataSource) { shouldLog in
             // shouldSendLog asenkron olduğu için completion handler içinde devam ediyoruz
             if !shouldLog {
                 RDLogger.info("Skipping Graylog message due to remote configuration: \(logMessage)")
+                completion?(true)
                 return // Log gönderme işlemini atla
             }
-            var emGraylogRequest: PushGraylogRequest!
+            var emGraylogRequest: PushGraylogRequest?
             shared.readWriteLock.read {
                 emGraylogRequest = shared.graylog
             }
-            emGraylogRequest.logLevel = logLevel
-            emGraylogRequest.logMessage = logMessage
-            
-            if let file = path.components(separatedBy: "/").last {
-                emGraylogRequest.logPlace = "\(file)/\(function)/\(line)"
-            } else {
-                emGraylogRequest.logPlace = "\(path)/\(function)/\(line)"
+            guard var request = emGraylogRequest, let api = shared.pushAPI else {
+                completion?(false)
+                return
             }
-            
-            shared.pushAPI?.request(requestModel: emGraylogRequest, retry: 3, completion: shared.sendGraylogMessageHandler)
+            request.logLevel = logLevel
+            request.logMessage = logMessage
+            request.logPlace = logPlace
+
+            api.request(requestModel: request, retry: 3) { (result: Result<PushResponse?, PushAPIError>) in
+                shared.sendGraylogMessageHandler(result: result)
+                if case .success = result {
+                    completion?(true)
+                } else {
+                    completion?(false)
+                }
+            }
         }
     }
 

@@ -43,6 +43,7 @@ public class PushNotificationCarousel: UIView {
     }
 
     public func didReceive(_ notification: UNNotification) {
+        PushImageLogger.startNetworkMonitor()
         self.bestAttemptContent = (notification.request.content.mutableCopy() as? UNMutableNotificationContent)
         guard let userInfo = bestAttemptContent?.userInfo,
             let data = try? JSONSerialization.data(withJSONObject: userInfo,

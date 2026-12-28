@@ -46,6 +46,8 @@ class PushKey {
     
     internal static let graylogLogLevelError = "e"
     internal static let graylogLogLevelWarning = "w"
+    internal static let pendingPushImageLogsKey = "EURO_PENDING_PUSH_IMAGE_LOGS_KEY"
+    internal static let pushImageLogPrefix = "[PUSH_IMAGE]"
     
     
 }

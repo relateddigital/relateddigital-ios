@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
   s.name             = 'RelatedDigitalIOS'
   s.module_name      = 'RelatedDigitalIOS'
-  s.version          = '4.0.97'
+  s.version          = '4.0.98'
   s.summary          = 'RelatedDigitalIOS'
   s.description      = 'RelatedDigitalIOS IOS SDK for analytics and targeting actions'
   s.homepage         = 'https://www.relateddigital.com'
